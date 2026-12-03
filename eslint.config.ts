@@ -34,5 +34,29 @@ export default defineConfigWithVueTs(
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
+  // Log text is rendered as text only; never as HTML.
+  {
+    name: 'app/no-v-html',
+    files: ['**/*.vue'],
+    rules: {
+      'vue/no-v-html': 'error',
+    },
+  },
+
+  // The core must stay independent of the framework so it can run and be measured in Node.
+  {
+    name: 'app/core-is-framework-free',
+    files: ['src/core/**/*.{ts,mts}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: ['vue', 'pinia'],
+          patterns: ['vue/*', 'pinia/*', '@vue/*'],
+        },
+      ],
+    },
+  },
+
   skipFormatting,
 )
