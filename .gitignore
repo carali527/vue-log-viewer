@@ -41,3 +41,5 @@ __screenshots__/
 test-results/
 playwright-report/
 bench/results/
+bench/dist/
+demo-video/

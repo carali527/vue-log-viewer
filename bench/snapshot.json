@@ -1,0 +1,1992 @@
+{
+  "format": 1,
+  "sleepSlackSeconds": 5,
+  "resultFiles": 18,
+  "versions": [
+    "a782567"
+  ],
+  "excluded": {
+    "sleep": 0,
+    "oldFormat": 0
+  },
+  "groups": [
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 1000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "全部優化",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 60105,
+          "max": 60354
+        },
+        "warmupSeconds": {
+          "min": 60.535,
+          "max": 60.765
+        },
+        "frameCount": {
+          "min": 1782,
+          "max": 1799
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.70000000001164,
+          "max": 16.79999999998836
+        },
+        "frameMax": {
+          "min": 33.39999999999418,
+          "max": 166.6999999999971
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 1
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 166
+        },
+        "writtenPerSecond": {
+          "min": 999.610461501426,
+          "max": 1001.206190180049
+        },
+        "heapMb": {
+          "min": 22.291157722473145,
+          "max": 22.350629806518555
+        },
+        "domNodes": {
+          "min": 578,
+          "max": 579
+        },
+        "guardLimitSeconds": {
+          "min": 50.0085,
+          "max": 50.02070000004768
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 1000,
+      "strategies": {
+        "reactivity": "deep",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：reactivity",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 60255,
+          "max": 60455
+        },
+        "warmupSeconds": {
+          "min": 60.733,
+          "max": 60.885
+        },
+        "frameCount": {
+          "min": 606,
+          "max": 854
+        },
+        "frameP50": {
+          "min": 33.30000000000291,
+          "max": 50
+        },
+        "frameP95": {
+          "min": 66.69999999999709,
+          "max": 83.39999999999418
+        },
+        "frameMax": {
+          "min": 100,
+          "max": 233.3000000000029
+        },
+        "longTasks": {
+          "min": 173,
+          "max": 266
+        },
+        "longTaskMs": {
+          "min": 9609,
+          "max": 15713
+        },
+        "writtenPerSecond": {
+          "min": 995.2380133748217,
+          "max": 997.4004513952852
+        },
+        "heapMb": {
+          "min": 63.92689037322998,
+          "max": 64.47034168243408
+        },
+        "domNodes": {
+          "min": 579,
+          "max": 580
+        },
+        "guardLimitSeconds": {
+          "min": 50.006899999976156,
+          "max": 50.03070000004768
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 1000,
+      "strategies": {
+        "reactivity": "deep",
+        "write": "each",
+        "buffer": "unbounded",
+        "render": "all",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：reactivity, write, buffer, render, filter",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 0,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 3,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 25355,
+          "max": 26105
+        },
+        "warmupSeconds": {
+          "min": 90.049,
+          "max": 90.245
+        },
+        "frameCount": {
+          "min": 59,
+          "max": 66
+        },
+        "frameP50": {
+          "min": 416.6999999999971,
+          "max": 450
+        },
+        "frameP95": {
+          "min": 666.6999999999971,
+          "max": 966.6000000000058
+        },
+        "frameMax": {
+          "min": 899.8999999999942,
+          "max": 1266.5999999999913
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 96.9749902957295,
+          "max": 108.92944829801053
+        },
+        "heapMb": {
+          "min": 417.8927164077759,
+          "max": 682.1381378173828
+        },
+        "domNodes": {
+          "min": 169927,
+          "max": 176261
+        },
+        "guardLimitSeconds": null
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 1000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "all",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：render",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 60956,
+          "max": 61155
+        },
+        "warmupSeconds": {
+          "min": 65.992,
+          "max": 70.068
+        },
+        "frameCount": {
+          "min": 6,
+          "max": 9
+        },
+        "frameP50": {
+          "min": 2933.199999999997,
+          "max": 4499.899999999994
+        },
+        "frameP95": {
+          "min": 4366.5,
+          "max": 5533.100000000006
+        },
+        "frameMax": {
+          "min": 4366.5,
+          "max": 5533.100000000006
+        },
+        "longTasks": {
+          "min": 11,
+          "max": 18
+        },
+        "longTaskMs": {
+          "min": 29201,
+          "max": 29776
+        },
+        "writtenPerSecond": {
+          "min": 898.216452815183,
+          "max": 1008.4381844903124
+        },
+        "heapMb": {
+          "min": 947.3026905059814,
+          "max": 1219.3697509765625
+        },
+        "domNodes": {
+          "min": 501565,
+          "max": 525678
+        },
+        "guardLimitSeconds": {
+          "min": 51.47039999997616,
+          "max": 52.437699999928476
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 1000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "each",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：write",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 60252,
+          "max": 60256
+        },
+        "warmupSeconds": {
+          "min": 60.507,
+          "max": 60.724
+        },
+        "frameCount": {
+          "min": 1797,
+          "max": 1798
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.70000000001164,
+          "max": 16.79999999998836
+        },
+        "frameMax": {
+          "min": 33.30000000000291,
+          "max": 33.400000000001455
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 999.4814976555333,
+          "max": 999.9829348623697
+        },
+        "heapMb": {
+          "min": 22.35524559020996,
+          "max": 22.390254020690918
+        },
+        "domNodes": {
+          "min": 579,
+          "max": 579
+        },
+        "guardLimitSeconds": {
+          "min": 50.005900000095366,
+          "max": 50.00629999995232
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 1000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "each",
+        "buffer": "unbounded",
+        "render": "all",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：write, buffer, render, filter",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 0,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 3,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 28305,
+          "max": 29656
+        },
+        "warmupSeconds": {
+          "min": 90.006,
+          "max": 90.221
+        },
+        "frameCount": {
+          "min": 73,
+          "max": 87
+        },
+        "frameP50": {
+          "min": 333.3000000000029,
+          "max": 350.1000000000058
+        },
+        "frameP95": {
+          "min": 466.59999999999127,
+          "max": 683.3000000000029
+        },
+        "frameMax": {
+          "min": 483.3000000000029,
+          "max": 866.5999999999913
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 120.09106623962272,
+          "max": 144.90727639090682
+        },
+        "heapMb": {
+          "min": 246.57818698883057,
+          "max": 459.1817693710327
+        },
+        "domNodes": {
+          "min": 194309,
+          "max": 204245
+        },
+        "guardLimitSeconds": null
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 1000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "each",
+        "buffer": "capped",
+        "render": "all",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：write, render",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 0,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 3,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 32956,
+          "max": 33601
+        },
+        "warmupSeconds": {
+          "min": 90.059,
+          "max": 90.205
+        },
+        "frameCount": {
+          "min": 166,
+          "max": 185
+        },
+        "frameP50": {
+          "min": 149.90000000000873,
+          "max": 166.59999999999127
+        },
+        "frameP95": {
+          "min": 266.6999999999971,
+          "max": 283.3000000000029
+        },
+        "frameMax": {
+          "min": 366.70000000001164,
+          "max": 599.9000000000087
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 205.752923648274,
+          "max": 237.17987835866998
+        },
+        "heapMb": {
+          "min": 197.06994342803955,
+          "max": 462.8729429244995
+        },
+        "domNodes": {
+          "min": 119673,
+          "max": 122983
+        },
+        "guardLimitSeconds": null
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "全部優化",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 67549,
+          "max": 68060
+        },
+        "warmupSeconds": {
+          "min": 7.037,
+          "max": 7.272
+        },
+        "frameCount": {
+          "min": 1798,
+          "max": 1800
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999891
+        },
+        "frameP95": {
+          "min": 16.700000000004366,
+          "max": 16.799999999999272
+        },
+        "frameMax": {
+          "min": 16.80000000000291,
+          "max": 49.89999999999418
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 1
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 52
+        },
+        "writtenPerSecond": {
+          "min": 9997.021486405483,
+          "max": 10007.616900638726
+        },
+        "heapMb": {
+          "min": 65.10501098632812,
+          "max": 65.18155860900879
+        },
+        "domNodes": {
+          "min": 574,
+          "max": 576
+        },
+        "guardLimitSeconds": {
+          "min": 5.0165,
+          "max": 5.020899999976158
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "deep",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：reactivity",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 67555,
+          "max": 68060
+        },
+        "warmupSeconds": {
+          "min": 7.042,
+          "max": 7.297
+        },
+        "frameCount": {
+          "min": 201,
+          "max": 214
+        },
+        "frameP50": {
+          "min": 100,
+          "max": 133.29999999999927
+        },
+        "frameP95": {
+          "min": 349.90000000000146,
+          "max": 383.40000000000146
+        },
+        "frameMax": {
+          "min": 583.3000000000029,
+          "max": 666.6000000000058
+        },
+        "longTasks": {
+          "min": 166,
+          "max": 193
+        },
+        "longTaskMs": {
+          "min": 25103,
+          "max": 27174
+        },
+        "writtenPerSecond": {
+          "min": 9721.013400680185,
+          "max": 9737.433238541727
+        },
+        "heapMb": {
+          "min": 105.39371871948242,
+          "max": 116.01956272125244
+        },
+        "domNodes": {
+          "min": 453,
+          "max": 456
+        },
+        "guardLimitSeconds": {
+          "min": 5.0077000000476835,
+          "max": 5.014800000071525
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "deep",
+        "write": "each",
+        "buffer": "unbounded",
+        "render": "all",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：reactivity, write, buffer, render, filter",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 60050,
+          "max": 60058
+        },
+        "warmupSeconds": {
+          "min": 74.655,
+          "max": 82.132
+        },
+        "frameCount": {
+          "min": 16,
+          "max": 17
+        },
+        "frameP50": {
+          "min": 1483.4000000000087,
+          "max": 1683.300000000003
+        },
+        "frameP95": {
+          "min": 2666.5,
+          "max": 4133.200000000012
+        },
+        "frameMax": {
+          "min": 2666.5,
+          "max": 4133.200000000012
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 262.3909765496815,
+          "max": 284.1645402201298
+        },
+        "heapMb": {
+          "min": 520.4419813156128,
+          "max": 841.5082130432129
+        },
+        "domNodes": {
+          "min": 406802,
+          "max": 412831
+        },
+        "guardLimitSeconds": {
+          "min": 43.799,
+          "max": 52.928
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "all",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：render",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 61055,
+          "max": 70553
+        },
+        "warmupSeconds": {
+          "min": 7.602,
+          "max": 9.851
+        },
+        "frameCount": {
+          "min": 11,
+          "max": 12
+        },
+        "frameP50": {
+          "min": 1150,
+          "max": 1550
+        },
+        "frameP95": {
+          "min": 4116.5,
+          "max": 9716.299999999996
+        },
+        "frameMax": {
+          "min": 4116.5,
+          "max": 9716.299999999996
+        },
+        "longTasks": {
+          "min": 8,
+          "max": 14
+        },
+        "longTaskMs": {
+          "min": 11301,
+          "max": 14766
+        },
+        "writtenPerSecond": {
+          "min": 2782.629392264418,
+          "max": 3221.5630085050466
+        },
+        "heapMb": {
+          "min": 543.6434535980225,
+          "max": 874.9256372451782
+        },
+        "domNodes": {
+          "min": 539264,
+          "max": 569345
+        },
+        "guardLimitSeconds": {
+          "min": 6.0956000000238415,
+          "max": 6.7025
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "each",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：write",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 67533,
+          "max": 68534
+        },
+        "warmupSeconds": {
+          "min": 7.058,
+          "max": 7.261
+        },
+        "frameCount": {
+          "min": 1797,
+          "max": 1799
+        },
+        "frameP50": {
+          "min": 16.69999999999891,
+          "max": 16.69999999999891
+        },
+        "frameP95": {
+          "min": 16.700000000004366,
+          "max": 16.799999999999272
+        },
+        "frameMax": {
+          "min": 33.30000000000291,
+          "max": 50.10000000000582
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 9995.531404657688,
+          "max": 10001.470246293085
+        },
+        "heapMb": {
+          "min": 65.37600803375244,
+          "max": 65.5349988937378
+        },
+        "domNodes": {
+          "min": 575,
+          "max": 575
+        },
+        "guardLimitSeconds": {
+          "min": 5.006399999976158,
+          "max": 5.009399999976158
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "each",
+        "buffer": "unbounded",
+        "render": "all",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：write, buffer, render, filter",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 60020,
+          "max": 60062
+        },
+        "warmupSeconds": {
+          "min": 50.395,
+          "max": 57.154
+        },
+        "frameCount": {
+          "min": 20,
+          "max": 23
+        },
+        "frameP50": {
+          "min": 1266.6000000000058,
+          "max": 1316.5999999999913
+        },
+        "frameP95": {
+          "min": 1749.8999999999942,
+          "max": 3583.199999999997
+        },
+        "frameMax": {
+          "min": 2083.199999999997,
+          "max": 3583.199999999997
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 331.2651796423992,
+          "max": 379.1483849681296
+        },
+        "heapMb": {
+          "min": 975.1981287002563,
+          "max": 1300.1123762130737
+        },
+        "domNodes": {
+          "min": 418834,
+          "max": 427860
+        },
+        "guardLimitSeconds": {
+          "min": 29.394799999952316,
+          "max": 34.91189999997616
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "each",
+        "buffer": "capped",
+        "render": "all",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：write, render",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 60054,
+          "max": 61555
+        },
+        "warmupSeconds": {
+          "min": 24.159,
+          "max": 24.911
+        },
+        "frameCount": {
+          "min": 88,
+          "max": 92
+        },
+        "frameP50": {
+          "min": 266.59999999999854,
+          "max": 266.6999999999971
+        },
+        "frameP95": {
+          "min": 550,
+          "max": 633.2999999999956
+        },
+        "frameMax": {
+          "min": 633.3000000000029,
+          "max": 1233.2999999999993
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 1196.5154483424826,
+          "max": 1245.045898934583
+        },
+        "heapMb": {
+          "min": 438.3562068939209,
+          "max": 661.304277420044
+        },
+        "domNodes": {
+          "min": 211154,
+          "max": 216966
+        },
+        "guardLimitSeconds": {
+          "min": 16.500399999976157,
+          "max": 17.071199999928474
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "4",
+      "rate": 1000,
+      "strategies": {
+        "reactivity": "deep",
+        "write": "each",
+        "buffer": "unbounded",
+        "render": "all",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：reactivity, write, buffer, render, filter",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 0,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 3,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 13555,
+          "max": 13603
+        },
+        "warmupSeconds": {
+          "min": 90.036,
+          "max": 90.233
+        },
+        "frameCount": {
+          "min": 35,
+          "max": 43
+        },
+        "frameP50": {
+          "min": 716.5999999999913,
+          "max": 833.3000000000029
+        },
+        "frameP95": {
+          "min": 783.3000000000029,
+          "max": 1633.199999999997
+        },
+        "frameMax": {
+          "min": 816.6999999999971,
+          "max": 2349.899999999994
+        },
+        "longTasks": {
+          "min": 26,
+          "max": 85
+        },
+        "longTaskMs": {
+          "min": 11705,
+          "max": 30329
+        },
+        "writtenPerSecond": {
+          "min": 57.08241693668888,
+          "max": 70.48526263076681
+        },
+        "heapMb": {
+          "min": 204.37954807281494,
+          "max": 279.14614391326904
+        },
+        "domNodes": {
+          "min": 91984,
+          "max": 94372
+        },
+        "guardLimitSeconds": null
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 60000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "4",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "deep",
+        "write": "each",
+        "buffer": "unbounded",
+        "render": "all",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：reactivity, write, buffer, render, filter",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 0,
+      "incompleteRuns": 0,
+      "heapNotCollected": 3,
+      "guardNotReached": 3,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 35521,
+          "max": 37561
+        },
+        "warmupSeconds": {
+          "min": 90.071,
+          "max": 90.226
+        },
+        "frameCount": {
+          "min": 9,
+          "max": 10
+        },
+        "frameP50": {
+          "min": 3050,
+          "max": 3333.199999999997
+        },
+        "frameP95": {
+          "min": 3383.300000000003,
+          "max": 4149.799999999988
+        },
+        "frameMax": {
+          "min": 3383.300000000003,
+          "max": 4149.799999999988
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 142.30066555908078,
+          "max": 165.7575813988123
+        },
+        "heapMb": {
+          "min": 370.59069061279297,
+          "max": 517.0843896865845
+        },
+        "domNodes": {
+          "min": 241003,
+          "max": 250022
+        },
+        "guardLimitSeconds": null
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "全部優化",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 300056,
+          "max": 310053
+        },
+        "warmupSeconds": {
+          "min": 30.406,
+          "max": 31.424
+        },
+        "frameCount": {
+          "min": 1788,
+          "max": 1800
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.700000000004366,
+          "max": 16.799999999995634
+        },
+        "frameMax": {
+          "min": 16.80000000000291,
+          "max": 100
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 1
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 57
+        },
+        "writtenPerSecond": {
+          "min": 9999.965869250645,
+          "max": 10011.563690701589
+        },
+        "heapMb": {
+          "min": 63.74134349822998,
+          "max": 65.4629077911377
+        },
+        "domNodes": {
+          "min": 454,
+          "max": 577
+        },
+        "guardLimitSeconds": {
+          "min": 5.006700000047684,
+          "max": 5.023
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {
+        "q": "timeout",
+        "show": "error,warn"
+      },
+      "label": "全部優化＋q=timeout&show=error,warn",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 300056,
+          "max": 309558
+        },
+        "warmupSeconds": {
+          "min": 30.387,
+          "max": 31.388
+        },
+        "frameCount": {
+          "min": 1799,
+          "max": 1800
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.799999999995634,
+          "max": 16.799999999995634
+        },
+        "frameMax": {
+          "min": 16.80000000000291,
+          "max": 33.30000000000291
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 9989.702466251987,
+          "max": 9998.256535420076
+        },
+        "heapMb": {
+          "min": 54.64080333709717,
+          "max": 55.96736145019531
+        },
+        "domNodes": {
+          "min": 547,
+          "max": 612
+        },
+        "guardLimitSeconds": {
+          "min": 5.014199999928475,
+          "max": 5.019799999952316
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {
+        "rows": "fixed"
+      },
+      "label": "全部優化＋rows=fixed",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 300020,
+          "max": 301535
+        },
+        "warmupSeconds": {
+          "min": 30.258,
+          "max": 30.505
+        },
+        "frameCount": {
+          "min": 1795,
+          "max": 1800
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.700000000004366,
+          "max": 16.700000000004366
+        },
+        "frameMax": {
+          "min": 16.80000000000291,
+          "max": 50
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 9994.669582450626,
+          "max": 10000.853271442711
+        },
+        "heapMb": {
+          "min": 63.828049659729004,
+          "max": 64.29946327209473
+        },
+        "domNodes": {
+          "min": 574,
+          "max": 574
+        },
+        "guardLimitSeconds": {
+          "min": 5.008299999952317,
+          "max": 5.019699999928474
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "直覺寫法：filter",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 300018,
+          "max": 309055
+        },
+        "warmupSeconds": {
+          "min": 30.355,
+          "max": 31.409
+        },
+        "frameCount": {
+          "min": 1778,
+          "max": 1799
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.700000000004366,
+          "max": 16.799999999995634
+        },
+        "frameMax": {
+          "min": 33.200000000004366,
+          "max": 83.40000000000146
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 2
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 140
+        },
+        "writtenPerSecond": {
+          "min": 9988.524237417198,
+          "max": 10001.743673234063
+        },
+        "heapMb": {
+          "min": 63.68980598449707,
+          "max": 65.20449161529541
+        },
+        "domNodes": {
+          "min": 453,
+          "max": 575
+        },
+        "guardLimitSeconds": {
+          "min": 5.005899999976158,
+          "max": 5.019399999976158
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {
+        "q": "timeout",
+        "show": "error,warn"
+      },
+      "label": "直覺寫法：filter＋q=timeout&show=error,warn",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 300055,
+          "max": 309557
+        },
+        "warmupSeconds": {
+          "min": 30.359,
+          "max": 31.421
+        },
+        "frameCount": {
+          "min": 1791,
+          "max": 1795
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.799999999995634,
+          "max": 16.799999999995634
+        },
+        "frameMax": {
+          "min": 33.30000000000291,
+          "max": 33.400000000001455
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 0
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 0
+        },
+        "writtenPerSecond": {
+          "min": 10000.239325247734,
+          "max": 10001.948777902962
+        },
+        "heapMb": {
+          "min": 49.30802059173584,
+          "max": 50.96881294250488
+        },
+        "domNodes": {
+          "min": 564,
+          "max": 620
+        },
+        "guardLimitSeconds": {
+          "min": 5.0053999999761585,
+          "max": 5.023099999904632
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "4",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {
+        "q": "timeout",
+        "show": "error,warn"
+      },
+      "label": "全部優化＋q=timeout&show=error,warn",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 303558,
+          "max": 304035
+        },
+        "warmupSeconds": {
+          "min": 31.225,
+          "max": 31.471
+        },
+        "frameCount": {
+          "min": 1779,
+          "max": 1792
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.799999999995634,
+          "max": 16.799999999995634
+        },
+        "frameMax": {
+          "min": 83.30000000000291,
+          "max": 116.59999999999854
+        },
+        "longTasks": {
+          "min": 1,
+          "max": 1
+        },
+        "longTaskMs": {
+          "min": 87,
+          "max": 117
+        },
+        "writtenPerSecond": {
+          "min": 10000.921640101638,
+          "max": 10008.506596891117
+        },
+        "heapMb": {
+          "min": 55.208008766174316,
+          "max": 55.51594543457031
+        },
+        "domNodes": {
+          "min": 596,
+          "max": 693
+        },
+        "guardLimitSeconds": {
+          "min": 5.006,
+          "max": 5.015600000023841
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "4",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "computed",
+        "parse": "worker"
+      },
+      "extras": {
+        "q": "timeout",
+        "show": "error,warn"
+      },
+      "label": "直覺寫法：filter＋q=timeout&show=error,warn",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 304028,
+          "max": 307559
+        },
+        "warmupSeconds": {
+          "min": 31.31,
+          "max": 31.77
+        },
+        "frameCount": {
+          "min": 1463,
+          "max": 1663
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 33.30000000000291,
+          "max": 33.400000000001455
+        },
+        "frameMax": {
+          "min": 50,
+          "max": 166.59999999999854
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 15
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 1079
+        },
+        "writtenPerSecond": {
+          "min": 9993.143979850685,
+          "max": 10008.684619411435
+        },
+        "heapMb": {
+          "min": 50.30163764953613,
+          "max": 50.877745628356934
+        },
+        "domNodes": {
+          "min": 579,
+          "max": 709
+        },
+        "guardLimitSeconds": {
+          "min": 5.016699999928474,
+          "max": 5.018800000071526
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 0,
+      "throttle": "4",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "main"
+      },
+      "extras": {
+        "q": "timeout",
+        "show": "error,warn"
+      },
+      "label": "直覺寫法：parse＋q=timeout&show=error,warn",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 303510,
+          "max": 305036
+        },
+        "warmupSeconds": {
+          "min": 31.236,
+          "max": 31.409
+        },
+        "frameCount": {
+          "min": 1762,
+          "max": 1800
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.799999999995634,
+          "max": 16.799999999995634
+        },
+        "frameMax": {
+          "min": 16.80000000000291,
+          "max": 250
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 2
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 451
+        },
+        "writtenPerSecond": {
+          "min": 9995.071210728389,
+          "max": 10003.926898212168
+        },
+        "heapMb": {
+          "min": 49.93288326263428,
+          "max": 50.36643409729004
+        },
+        "domNodes": {
+          "min": 547,
+          "max": 701
+        },
+        "guardLimitSeconds": {
+          "min": 5.008100000023842,
+          "max": 5.009900000095367
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 5,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "worker"
+      },
+      "extras": {},
+      "label": "全部優化",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 301049,
+          "max": 301556
+        },
+        "warmupSeconds": {
+          "min": 30.239,
+          "max": 30.497
+        },
+        "frameCount": {
+          "min": 1789,
+          "max": 1798
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.700000000004366,
+          "max": 16.799999999995634
+        },
+        "frameMax": {
+          "min": 33.400000000001455,
+          "max": 66.70000000000437
+        },
+        "longTasks": {
+          "min": 0,
+          "max": 2
+        },
+        "longTaskMs": {
+          "min": 0,
+          "max": 124
+        },
+        "writtenPerSecond": {
+          "min": 9993.40547450566,
+          "max": 9998.803541517109
+        },
+        "heapMb": {
+          "min": 59.83236885070801,
+          "max": 60.075706481933594
+        },
+        "domNodes": {
+          "min": 596,
+          "max": 701
+        },
+        "guardLimitSeconds": {
+          "min": 5.011900000095367,
+          "max": 5.014299999952316
+        }
+      }
+    },
+    {
+      "version": "a782567",
+      "fill": 300000,
+      "warmupMax": 90,
+      "duration": 30,
+      "searchEvery": 5,
+      "throttle": "1",
+      "rate": 10000,
+      "strategies": {
+        "reactivity": "shallow",
+        "write": "batched",
+        "buffer": "capped",
+        "render": "virtual",
+        "filter": "index",
+        "parse": "main"
+      },
+      "extras": {},
+      "label": "直覺寫法：parse",
+      "measurements": 1,
+      "runs": 3,
+      "excludedSleep": 0,
+      "reached": 3,
+      "incompleteRuns": 0,
+      "heapNotCollected": 0,
+      "guardNotReached": 0,
+      "ranges": {
+        "bufferAtStart": {
+          "min": 300011,
+          "max": 300558
+        },
+        "warmupSeconds": {
+          "min": 30.39,
+          "max": 30.458
+        },
+        "frameCount": {
+          "min": 1770,
+          "max": 1784
+        },
+        "frameP50": {
+          "min": 16.69999999999709,
+          "max": 16.69999999999709
+        },
+        "frameP95": {
+          "min": 16.700000000004366,
+          "max": 16.799999999995634
+        },
+        "frameMax": {
+          "min": 83.30000000000291,
+          "max": 166.70000000000437
+        },
+        "longTasks": {
+          "min": 4,
+          "max": 6
+        },
+        "longTaskMs": {
+          "min": 388,
+          "max": 536
+        },
+        "writtenPerSecond": {
+          "min": 10000.17093957838,
+          "max": 10001.467596819122
+        },
+        "heapMb": {
+          "min": 56.029845237731934,
+          "max": 56.22612285614014
+        },
+        "domNodes": {
+          "min": 604,
+          "max": 709
+        },
+        "guardLimitSeconds": {
+          "min": 5.015,
+          "max": 5.0335
+        }
+      }
+    }
+  ]
+}

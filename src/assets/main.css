@@ -1,0 +1,72 @@
+:root {
+  --bg: #090b0f;
+  --surface: #111317;
+  --surface-raised: #1a1d25;
+  --input: #0f1016;
+  --border: #27282f;
+  --border-strong: #393944;
+  --text: #eaebef;
+  --text-muted: #9fa2a8;
+  --text-subtle: #80858f;
+  --text-log: #d6d8de;
+  --accent: #7fcfb4;
+  --warning: #e0b972;
+  --match: rgba(205, 178, 122, 0.22);
+  --danger: #e27581;
+
+  /* ANSI 色碼的前景色（30 到 37、90 到 97），調成在深色背景上可讀。 */
+  --ansi-black: #6b707c;
+  --ansi-red: #e27581;
+  --ansi-green: #8fcf8a;
+  --ansi-yellow: #e0b972;
+  --ansi-blue: #7ea6e0;
+  --ansi-magenta: #c792d8;
+  --ansi-cyan: #7fcfb4;
+  --ansi-white: #d6d8de;
+  --ansi-bright-black: #8a909b;
+  --ansi-bright-red: #f09aa3;
+  --ansi-bright-green: #a9e6a3;
+  --ansi-bright-yellow: #f0d08f;
+  --ansi-bright-blue: #9ec0f0;
+  --ansi-bright-magenta: #dcb3ea;
+  --ansi-bright-cyan: #9fe6cd;
+  --ansi-bright-white: #f4f5f8;
+
+  --font-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --row-height: 20px;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 500 13px/20px var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}

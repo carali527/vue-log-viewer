@@ -34,7 +34,7 @@ export default defineConfigWithVueTs(
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
-  // Log text is rendered as text only; never as HTML.
+  // log 文字只能當純文字渲染，不能當 HTML。
   {
     name: 'app/no-v-html',
     files: ['**/*.vue'],
@@ -43,7 +43,7 @@ export default defineConfigWithVueTs(
     },
   },
 
-  // The core must stay independent of the framework so it can run and be measured in Node.
+  // core 必須和框架無關，才能在 Node 裡執行與量測。
   {
     name: 'app/core-is-framework-free',
     files: ['src/core/**/*.{ts,mts}'],

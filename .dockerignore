@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.eslintcache
+.DS_Store
+.claude
+.vscode
+playwright-report
+test-results
