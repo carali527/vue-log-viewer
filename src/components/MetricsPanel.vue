@@ -14,7 +14,7 @@ const collapsed = defineModel<boolean>('collapsed', { default: false })
 
 const FRAME_BUDGET_MS = 1000 / 60
 // 60 Hz 螢幕上 rAF 的間隔會在 16.7 ms 附近抖動（17.5 ms 很常見）。
-// 只有明顯延遲、也就是錯過一次 vsync 時，才算超出預算。
+// 超過 20 ms 才算超出預算：比 16.7 ms 寬，吸收 rAF 的正常抖動；但還不到錯過一次 vsync（約 33 ms）。
 const OVER_BUDGET_MS = 20
 const SPARK_WIDTH = 248
 const SPARK_HEIGHT = 32
@@ -108,7 +108,7 @@ const health = computed(() => {
           <line class="budget" x1="0" :x2="SPARK_WIDTH" :y1="budgetY" :y2="budgetY" />
           <polyline class="line" :points="sparkline" />
         </svg>
-        <div class="note">預算 16.7 ms · 最近 5 秒</div>
+        <div class="note">預算 16.7 ms · 超過 20 ms 視為超出預算 · 最近 5 秒</div>
       </div>
 
       <div class="metric">

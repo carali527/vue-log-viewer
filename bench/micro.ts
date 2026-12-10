@@ -387,7 +387,7 @@ interface SectionConfig {
   sectionLines: number
 }
 
-/** 0 是沒有區段標記的對照。300 個區段對應 ticket 14 的「數百個區段」，5,800 個是更密的情境。 */
+/** 0 是沒有區段標記的對照。300 個區段對應需求的「數百個區段」，5,800 個是更密的情境。 */
 const SECTION_CONFIGS: readonly SectionConfig[] = [
   { label: '沒有區段標記（對照）', sectionLines: 0 },
   { label: '每區段 1,000 行（約 300 個區段）', sectionLines: 1_000 },
