@@ -155,6 +155,22 @@ describe('SseSource 重連', () => {
     expect(received).toEqual([0, 1, 2, 3])
   })
 
+  it('伺服器重開後行號變小：接受新的行，但仍丟掉重複的行', () => {
+    source.start()
+    latest().open()
+    latest().line(5000)
+    flushBatch()
+    latest().fail()
+    vi.advanceTimersByTime(1000)
+    expect(latest().url).toBe('http://test/logs?lastEventId=5000')
+
+    latest().line(464)
+    latest().line(465)
+    latest().line(465)
+    flushBatch()
+    expect(received).toEqual([5000, 464, 465])
+  })
+
   it('同一段時間內收到的行合成一批送出', () => {
     const batches: number[][] = []
     source.onLines((lines) => batches.push(lines.map((line) => line.seq)))

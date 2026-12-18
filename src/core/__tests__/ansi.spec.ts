@@ -128,6 +128,12 @@ describe('truncateSegments', () => {
 })
 
 describe('highlightSegments', () => {
+  it('marks the right letters when an earlier letter changes length in lowercase', () => {
+    // `İ`（大寫有點的 I）轉小寫會變成兩個字元，位置不能跟著錯開。
+    const marked = highlightSegments([plain('İstanbul timeout')], 'timeout')
+    expect(marked.filter((part) => part.match).map((part) => part.text)).toEqual(['timeout'])
+  })
+
   it('沒有關鍵字時每個片段都不標出', () => {
     expect(highlightSegments([plain('abc')], '')).toEqual([{ ...plain('abc'), match: false }])
   })

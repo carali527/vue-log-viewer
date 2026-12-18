@@ -48,6 +48,8 @@ const TICK_MS = 50
 const TRIM_SLACK = 10_000
 const CHAOS_MIN_MS = 15_000
 const CHAOS_SPREAD_MS = 10_000
+/** 每個節拍每個連線最多送出的行數。 */
+const FLUSH_LINES = 5_000
 
 export async function startLogServer(options: LogServerOptions = {}): Promise<RunningLogServer> {
   const rate = options.rate ?? 1_000
@@ -74,8 +76,7 @@ export async function startLogServer(options: LogServerOptions = {}): Promise<Ru
     return START_MS + (seq * 1000) / rate
   }
 
-  function produce(): void {
-    if (ended) return
+  function generate(): void {
     // 依真實時間決定應該有多少行，所以即使計時器延遲，平均速率仍然正確。
     let target = Math.floor(((Date.now() - startedAt) * rate) / 1000)
     if (options.total !== undefined) target = Math.min(target, options.total)
@@ -92,6 +93,11 @@ export async function startLogServer(options: LogServerOptions = {}): Promise<Ru
       }
     }
     if (options.total !== undefined && produced >= options.total) ended = true
+  }
+
+  function produce(): void {
+    if (!ended) generate()
+    // 結束之後仍然要 flush：還沒送完的續傳與 `end` 事件都靠這裡送出。
     for (const connection of connections) connection.flush()
   }
 
@@ -99,6 +105,8 @@ export async function startLogServer(options: LogServerOptions = {}): Promise<Ru
     /** 下一個要送出的 seq。 */
     cursor: number
     private done = false
+    /** 等待瀏覽器讀完已送出的資料（drain）。 */
+    private waiting = false
     readonly res: ServerResponse
     readonly onDone: () => void
 
@@ -109,13 +117,22 @@ export async function startLogServer(options: LogServerOptions = {}): Promise<Ru
     }
 
     flush(): void {
-      if (this.done) return
+      if (this.done || this.waiting) return
       // 續傳的位置已經被截掉：從最早保留的行開始。
       if (this.cursor < base) this.cursor = base
-      while (this.cursor < produced) {
+      // 一次最多送 FLUSH_LINES 行，剩下的留到下一個節拍。續傳很長時，不讓整個事件迴圈停住。
+      for (let sent = 0; this.cursor < produced && sent < FLUSH_LINES; sent++) {
         const line = lines[this.cursor - base]
-        if (line) this.res.write(`id: ${this.cursor}\ndata: ${JSON.stringify(line)}\n\n`)
         this.cursor += 1
+        // 瀏覽器讀不完時 write 回傳 false：等 drain 再繼續，不把整段續傳排進記憶體。
+        if (line && !this.res.write(`id: ${this.cursor - 1}\ndata: ${JSON.stringify(line)}\n\n`)) {
+          this.waiting = true
+          this.res.once('drain', () => {
+            this.waiting = false
+            this.flush()
+          })
+          return
+        }
       }
       if (ended && this.cursor >= produced) {
         this.res.write(`event: end\ndata: ${JSON.stringify({ total: produced })}\n\n`)
@@ -139,7 +156,8 @@ export async function startLogServer(options: LogServerOptions = {}): Promise<Ru
     }
     const header = req.headers['last-event-id']
     const last = url.searchParams.get('lastEventId') ?? (typeof header === 'string' ? header : null)
-    const from = last !== null && /^\d+$/.test(last) ? Number(last) + 1 : 0
+    // 伺服器重開過時，lastEventId 可能比已產生的行數還大：從目前的行開始送，否則要等到追上它才有資料。
+    const from = last !== null && /^\d+$/.test(last) ? Math.min(Number(last) + 1, produced) : 0
 
     res.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',

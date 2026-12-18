@@ -23,14 +23,15 @@
 採用選項 2。
 
 - **渲染保持同步。** virtualizer 取列的路徑不經過 worker，畫面不會因為等待結果而空白，這是選項 1 的主要風險。
-- **改動範圍小。** buffer、virtualizer、ANSI 解析都不動，只有 `filter=index` 的索引換了位置（`createWorkerFilteredView`，見 `src/composables/useVisibleLines.ts`）。
+- **改動範圍小。** buffer、virtualizer、ANSI 解析都不動，只有 `filter=index` 的索引換了位置（`createFilterHub`，見 `src/composables/useVisibleLines.ts`）。
 - **能部署到 GitHub Pages。** 不需要額外的回應標頭。
 - **worker 只存副本。** `FilterCore`（`src/filter/filterCore.ts`）保留的範圍與主執行緒 buffer 相同：主執行緒截斷時，worker 跟著截掉前面。演算法用的是同一個 `FilteredIndex`，所以截斷與增量的行為和主執行緒完全一致。
 
 ### 訊息與世代
 
 - 主執行緒送出三種訊息：`lines`（新進的行與截斷數）、`criteria`（條件）、`reset`（清空）。行以一般物件複製過去，因為響應式的 Proxy 不能用 `postMessage` 傳送。
-- 每次換條件或清空都開新的世代（gen）。worker 回傳的結果帶著世代，主執行緒只接受目前世代的結果，晚到的舊結果直接丟掉（`WorkerFilter`，`src/filter/workerFilter.ts`）。
+- 每次換條件或清空都開新的世代（gen）。worker 回傳的結果帶著世代，主執行緒只接受目前世代的結果，晚到的舊結果直接丟掉（`WorkerFilter`，`src/filter/workerFilter.ts`）。`WorkerFilter` 沒有預設視圖：所有視圖都用 `open()` 開啟，篩選結果與錯誤導覽各一個。
+- `epoch`：已有的位置被整份改寫（重新篩選或清空）時加一；新行接在後面不加。worker 用 `FilterChannel.epoch`，主執行緒用 `FilteredIndex.epoch`。區段列表用它判斷能不能只更新最後一段（見 ADR 0009）。
 - 換條件時保留舊結果，直到新結果回來；清空時立即丟掉，否則會把已經不存在的行留在畫面上。
 
 ### ANSI 解析留在主執行緒

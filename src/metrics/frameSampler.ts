@@ -81,3 +81,58 @@ export class FrameSampler {
     }
   }
 }
+
+/** 最長記到 1 秒，更慢的幀都算在最後一格。 */
+const HISTOGRAM_MAX_MS = 1_000
+
+/**
+ * 整段執行的幀時間統計。每毫秒一格，記憶體固定，不管跑多久都不會增加。
+ * 百分位數取到毫秒（無條件捨去），最大值是精確的。
+ * 不能用 FrameSampler：它要保留每一幀，跑一小時就有 21 萬多筆，每次統計都要排序。
+ */
+export class FrameHistogram {
+  private readonly counts = new Uint32Array(HISTOGRAM_MAX_MS + 1)
+  private total = 0
+  private max = 0
+  private last: number | undefined
+
+  /** 每個動畫幀呼叫一次，傳入該幀的時間戳。 */
+  frame(timestamp: number): void {
+    if (this.last !== undefined) {
+      const duration = timestamp - this.last
+      const ms = Math.min(HISTOGRAM_MAX_MS, Math.floor(duration))
+      this.counts[ms] = (this.counts[ms] ?? 0) + 1
+      this.total += 1
+      this.max = Math.max(this.max, duration)
+    }
+    this.last = timestamp
+  }
+
+  /** 分頁隱藏時使用，和 FrameSampler.interrupt 相同。 */
+  interrupt(): void {
+    this.last = undefined
+  }
+
+  reset(): void {
+    this.counts.fill(0)
+    this.total = 0
+    this.max = 0
+    this.last = undefined
+  }
+
+  stats(): FrameStats | null {
+    if (this.total === 0) return null
+    return { count: this.total, p50: this.at(0.5), p95: this.at(0.95), max: this.max }
+  }
+
+  /** nearest-rank，和 percentile 相同，只是精度到毫秒。 */
+  private at(p: number): number {
+    const rank = Math.ceil(p * this.total)
+    let seen = 0
+    for (let ms = 0; ms <= HISTOGRAM_MAX_MS; ms++) {
+      seen += this.counts[ms] as number
+      if (seen >= rank) return ms
+    }
+    return HISTOGRAM_MAX_MS
+  }
+}

@@ -22,6 +22,8 @@ export interface SectionControls {
   expandAll(): void
   /** 全部收合：同上，但進行中的區段仍然展開。 */
   collapseAll(): void
+  /** 忘掉個別的展開與收合選擇（清除之後呼叫：行號會從 0 重來，舊的選擇不能套到新的區段上）。 */
+  reset(): void
   /** buffer 裡還有紀錄的區段數。 */
   readonly count: number
 }
@@ -50,12 +52,17 @@ export function useSectionRows(options: UseSectionRowsOptions): {
   const layout = shallowRef(0)
   /** 沒有區段：列表直接用篩選結果。 */
   let fast = true
+  /** 上次建立列索引時的輸入。 */
   let built: {
     length: number
     revision: number
     sections: number
     layout: number
     filterActive: boolean
+    dropped: number
+    epoch: number | undefined
+    records: number
+    lastEnd: string | undefined
   } | null = null
 
   /**
@@ -77,23 +84,53 @@ export function useSectionRows(options: UseSectionRowsOptions): {
     }
     const revision = visible.revision ?? 0
     const sections = store.sections.version
+    const dropped = store.dropped
+    const epoch = visible.epoch
+    const lastEnd = records[records.length - 1]?.end
     if (
       built !== null &&
       built.length === length &&
       built.revision === revision &&
       built.sections === sections &&
       built.layout === layout.value &&
-      built.filterActive === filterActive
+      built.filterActive === filterActive &&
+      built.dropped === dropped
     ) {
       return
     }
-    // 整個區段都被截斷的覆寫沒有用了：起始 seq 比最前面的紀錄還小。
-    const first = records[0]?.seq ?? Number.POSITIVE_INFINITY
-    for (const seq of state.overrides.keys()) {
-      if (seq < first) state.overrides.delete(seq)
+    // 只有新行接在最後（其他輸入都沒變）：只更新最後一個 block。每次寫入都整份重建太慢。
+    const tailOnly =
+      built !== null &&
+      epoch !== undefined &&
+      built.epoch === epoch &&
+      built.dropped === dropped &&
+      built.records === records.length &&
+      built.lastEnd === lastEnd &&
+      built.layout === layout.value &&
+      built.filterActive === filterActive &&
+      length >= built.length &&
+      index.canExtendTail
+    if (tailOnly) {
+      index.extendTail()
+    } else {
+      // 整個區段都被截斷的覆寫沒有用了：起始 seq 比最前面的紀錄還小。
+      const first = records[0]?.seq ?? Number.POSITIVE_INFINITY
+      for (const seq of state.overrides.keys()) {
+        if (seq < first) state.overrides.delete(seq)
+      }
+      index.rebuild(visible, records, state, filterActive)
     }
-    index.rebuild(visible, records, state, filterActive)
-    built = { length, revision, sections, layout: layout.value, filterActive }
+    built = {
+      length,
+      revision,
+      sections,
+      layout: layout.value,
+      filterActive,
+      dropped,
+      epoch,
+      records: records.length,
+      lastEnd,
+    }
   }
 
   /** 包含這個 seq 的區段（不含起始與結束標記本身）。 */
@@ -150,6 +187,10 @@ export function useSectionRows(options: UseSectionRowsOptions): {
     },
     collapseAll() {
       state.defaultMode = 'collapsed'
+      state.overrides.clear()
+      layout.value += 1
+    },
+    reset() {
       state.overrides.clear()
       layout.value += 1
     },

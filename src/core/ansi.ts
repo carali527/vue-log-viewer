@@ -104,8 +104,8 @@ export function highlightSegments(
   if (query === '') return segments.map((segment) => ({ ...segment, match: false }))
   const text = segments.map((segment) => segment.text).join('')
   const marks = new Uint8Array(text.length)
-  const lower = text.toLowerCase()
-  const needle = query.toLowerCase()
+  const lower = foldCase(text)
+  const needle = foldCase(query)
   for (let at = lower.indexOf(needle); at !== -1; at = lower.indexOf(needle, at + needle.length)) {
     marks.fill(1, at, at + needle.length)
   }
@@ -121,6 +121,22 @@ export function highlightSegments(
       start = end
     }
     offset += segment.text.length
+  }
+  return out
+}
+
+/**
+ * 轉小寫，但每個字元的長度不變：有些字轉小寫會變長（例如 `İ` 變成兩個字元），
+ * 那種字維持原樣，不然找到的位置就會對不上原本的文字。
+ */
+function foldCase(text: string): string {
+  // 純 ASCII 的文字轉小寫一定不變長，直接用內建的，省下逐字處理。
+  // oxlint-disable-next-line no-control-regex -- 這裡只是要判斷是不是 ASCII
+  if (!/[^\u0000-\u007f]/.test(text)) return text.toLowerCase()
+  let out = ''
+  for (const char of text) {
+    const lower = char.toLowerCase()
+    out += lower.length === char.length ? lower : char
   }
   return out
 }

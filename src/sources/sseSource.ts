@@ -180,7 +180,9 @@ export class SseSource implements LogSource {
     } catch {
       return
     }
-    // 重連後伺服器從 lastEventId 的下一行開始，正常情況不會重複；這裡仍然以 seq 去重。
+    // 伺服器重開過時，行號會從較小的數字重新開始：這時接受新的行號，不當成重複。
+    if (line.seq < this.lastSeq) this.lastSeq = line.seq - 1
+    // 其餘情況仍然以 seq 去重。
     if (line.seq <= this.lastSeq) return
     this.lastSeq = line.seq
     this.pending.push(line)

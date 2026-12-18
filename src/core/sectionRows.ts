@@ -101,6 +101,9 @@ export class SectionRows {
   private total = 0
   private lines: PositionedLines | null = null
   private filterOn = false
+  private state: ExpansionState = createExpansionState()
+  /** 最後一個 block 是一般行，或還在進行中的區段：新行只會讓它變長。 */
+  private tailOpen = false
 
   /** 依目前的篩選結果、區段與收合狀態重建。呼叫端要在輸入改變時才呼叫。 */
   rebuild(
@@ -111,28 +114,54 @@ export class SectionRows {
   ): void {
     this.lines = lines
     this.filterOn = filterActive
+    this.state = state
     const blocks: Block[] = []
     let offset = 0
-    const add = (section: SectionRecord | null, from: number, to: number, header: boolean) => {
-      const expanded = section === null ? true : isExpanded(section, to - from, filterActive, state)
-      const rows = (header ? 1 : 0) + (expanded ? to - from : 0)
-      blocks.push({ section, from, to, header, expanded, rows, offset })
-      offset += rows
+    const add = (section: SectionRecord | null, from: number, to: number) => {
+      const block = makeBlock(section, from, to, filterActive, state, offset)
+      blocks.push(block)
+      offset += block.rows
     }
 
     let cursor = 0
     for (const section of records) {
       const start = lowerBound(lines, section.position)
-      if (start > cursor) add(null, cursor, start, false)
+      if (start > cursor) add(null, cursor, start)
       const end =
         section.endPosition === null ? lines.length : lowerBound(lines, section.endPosition)
-      add(section, start, end, !filterActive || end > start)
+      add(section, start, end)
       cursor = end
     }
-    if (cursor < lines.length) add(null, cursor, lines.length, false)
+    if (cursor < lines.length) add(null, cursor, lines.length)
 
+    const tail = blocks[blocks.length - 1]
+    this.tailOpen = tail !== undefined && (tail.section === null || tail.section.end === 'open')
     this.blocks = blocks
     this.total = offset
+  }
+
+  /**
+   * 只有最後一個 block 變長（新行接在後面），其他 block 不動時使用，免去整份重建。
+   * 呼叫端必須先確認：`tailOpen` 為 true、其他輸入（區段、收合、篩選、截斷）都沒變。
+   */
+  extendTail(): void {
+    const last = this.blocks.pop()
+    if (last === undefined || this.lines === null) return
+    const block = makeBlock(
+      last.section,
+      last.from,
+      this.lines.length,
+      this.filterOn,
+      this.state,
+      last.offset,
+    )
+    this.blocks.push(block)
+    this.total = block.offset + block.rows
+  }
+
+  /** 最後一個 block 是否可以用 `extendTail` 更新。 */
+  get canExtendTail(): boolean {
+    return this.tailOpen
   }
 
   get length(): number {
@@ -189,6 +218,24 @@ export class SectionRows {
       matches: this.filterOn ? block.to - block.from : null,
     }
   }
+}
+
+/**
+ * 一個 block。區段的標題列在沒有篩選時一定可見，有篩選時只有範圍不是空的才可見。
+ * 一般行（section 為 null）沒有標題列，一定展開。
+ */
+function makeBlock(
+  section: SectionRecord | null,
+  from: number,
+  to: number,
+  filterActive: boolean,
+  state: ExpansionState,
+  offset: number,
+): Block {
+  const header = section !== null && (!filterActive || to > from)
+  const expanded = section === null ? true : isExpanded(section, to - from, filterActive, state)
+  const rows = (header ? 1 : 0) + (expanded ? to - from : 0)
+  return { section, from, to, header, expanded, rows, offset }
 }
 
 /** 第一個位置 >= `position` 的索引。位置遞增，`lines` 的 `length` 必須已經是最新的。 */

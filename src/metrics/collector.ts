@@ -1,5 +1,5 @@
 import { GUARD_LIMIT } from '@/strategies'
-import { FrameSampler, type FrameStats } from './frameSampler'
+import { FrameHistogram, FrameSampler, type FrameStats } from './frameSampler'
 import { RateCounter } from './rateCounter'
 
 export interface BufferStats {
@@ -48,7 +48,7 @@ interface PerformanceWithMemory extends Performance {
 export function createMetricsCollector(getBuffer: () => BufferStats): MetricsCollector {
   const frames = new FrameSampler(5_000)
   const frames10s = new FrameSampler(10_000)
-  const runFrames = new FrameSampler(Number.POSITIVE_INFINITY)
+  const runFrames = new FrameHistogram()
   const writes = new RateCounter(1_000)
 
   let runStart = performance.now()
@@ -123,7 +123,7 @@ export function createMetricsCollector(getBuffer: () => BufferStats): MetricsCol
         run: {
           elapsedMs: now - runStart,
           linesWritten,
-          frame: runFrames.stats(now),
+          frame: runFrames.stats(),
           guardLimitReachedMs,
         },
       }

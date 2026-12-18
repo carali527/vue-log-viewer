@@ -26,6 +26,11 @@ export interface VisibleLines {
    * 主執行緒的結果在寫入或改條件的當下就是最新的，不需要通知。
    */
   readonly revision?: number
+  /**
+   * 只有 worker 的結果才有：每次已有的位置被改寫（重新篩選、清空）時加一。
+   * 新行接在後面不會改變它。區段的可見列索引用它判斷能不能只更新最後一段。
+   */
+  readonly epoch?: number
 }
 
 /**
@@ -169,6 +174,9 @@ function workerView(store: LogStore, channel: FilterChannel): VisibleLines {
     get revision() {
       return changed.value
     },
+    get epoch() {
+      return channel.epoch
+    },
     at(index) {
       const position = channel.positionAt(channel.visibleStart(store.dropped) + index)
       return position === undefined ? undefined : store.lines[position - store.dropped]
@@ -224,6 +232,11 @@ export function createFilteredView(store: LogStore, matcher: () => LineMatcher):
     },
     positionAt(i) {
       return index.positionAt(i)
+    },
+    // 讀取前先同步，這樣 epoch 反映的是目前的狀態。
+    get epoch() {
+      synced()
+      return index.epoch
     },
   }
 }

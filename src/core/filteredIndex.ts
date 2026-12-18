@@ -19,6 +19,8 @@ export class FilteredIndex {
   private scannedTo = 0
   /** 最後掃描的那一行，用來發現 buffer 被清空後又寫入。 */
   private lastScanned: LogLine | undefined
+  /** 每次整份重掃（reset）加一。已有的位置被改寫時才會變，新行接在後面不會。 */
+  private resets = 0
 
   constructor(matcher: LineMatcher) {
     this.current = matcher
@@ -31,6 +33,11 @@ export class FilteredIndex {
   /** 符合條件的行數。 */
   get length(): number {
     return this.positions.length
+  }
+
+  /** 已有的位置被整份改寫的次數（換條件、清空後重掃）。 */
+  get epoch(): number {
+    return this.resets
   }
 
   /** 第 `i` 個符合條件的行在 buffer 裡的索引。 */
@@ -91,6 +98,7 @@ export class FilteredIndex {
   }
 
   private reset(): void {
+    this.resets += 1
     this.positions = []
     this.dropped = 0
     this.scannedTo = 0

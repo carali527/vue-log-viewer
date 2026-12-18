@@ -257,7 +257,7 @@ npm run bench:micro
 - 沒有渲染的行無法用瀏覽器的頁內搜尋找到，請用上方的搜尋框。
 - 換條件時要重新掃描整個 buffer。在 `parse=worker` 下，掃描在 Worker 裡做，主執行緒只承擔結果轉成陣列的成本。
 - 區段只支援一層，標記必須從行首開始（`::section` 後面要是空白或行尾）。標題列的行數與耗時包含被截斷的部分。
-- 有區段時，串流中每批新行都會重建可見列索引，成本隨區段數增加。
+- 有區段時，新行接在最後的那一批只更新最後一段（需要 `filter=index`）；其他變動（篩選、收合、截斷、清除）與 `filter=computed` 仍整份重建，成本隨區段數增加（見 ADR 0009）。
 - `parse=worker` 時 buffer 的文字存兩份，heap 會增加；bench 裡 worker 的 JS heap 比 main 高（數字見 [docs/benchmarks.md](docs/benchmarks.md)）。
 - ANSI 解析還在主執行緒（見 ADR 0007）。
 - SSE：伺服器重啟後需要按「清除」。續傳超出保留範圍的行會遺失，畫面不會顯示錯誤（見 ADR 0008）。

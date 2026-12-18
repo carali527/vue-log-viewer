@@ -30,7 +30,8 @@ export function createInlineFilterWorker(): FilterWorkerLike {
       // 和真的 Worker 一樣複製訊息：不能複製的資料（例如響應式的 Proxy）在這裡就會丟出錯誤。
       const replies = core.handle(structuredClone(message))
       queueMicrotask(() => {
-        for (const reply of replies) worker.onmessage?.({ data: reply } as MessageEvent<FromFilterWorker>)
+        for (const reply of replies)
+          worker.onmessage?.({ data: reply } as MessageEvent<FromFilterWorker>)
       })
     },
     terminate() {
@@ -69,11 +70,17 @@ export class FilterChannel {
   /** 符合行的絕對位置，遞增。 */
   private positions: number[] = []
   private readonly listeners = new Set<() => void>()
+  private epochValue = 0
 
   constructor(
     readonly id: number,
     private readonly client: WorkerFilter,
   ) {}
+
+  /** 已有的位置被改寫（新結果整份取代、或清空）時加一；新行接在後面不加。 */
+  get epoch(): number {
+    return this.epochValue
+  }
 
   /** 位置 `dropped`（含）之後的符合行。截斷後 worker 還沒回報的位置會被跳過。 */
   visibleStart(dropped: number): number {
@@ -98,6 +105,7 @@ export class FilterChannel {
   /** 清空時呼叫：丟掉目前的結果，並開始新的世代重送條件（見 WorkerFilter.reset）。 */
   clear(): void {
     this.positions = []
+    this.epochValue += 1
     this.emit()
     this.send()
   }
@@ -121,6 +129,7 @@ export class FilterChannel {
     if (message.gen !== this.gen) return
     if (message.reset) {
       this.positions = Array.from(message.positions)
+      this.epochValue += 1
     } else {
       this.positions.splice(0, message.removed)
       for (const position of message.positions) this.positions.push(position)
@@ -142,13 +151,10 @@ export class WorkerFilter {
   private readonly worker: FilterWorkerLike
   private readonly channels = new Map<number, FilterChannel>()
   private nextId = 0
-  /** 預設視圖：沒有明確開啟視圖時，條件與結果都由它處理。 */
-  private readonly primary: FilterChannel
 
   constructor(createWorker: FilterWorkerFactory = defaultFilterWorkerFactory) {
     this.worker = createWorker()
     this.worker.onmessage = (event) => this.receive(event.data)
-    this.primary = this.open()
   }
 
   /** 開啟一個新的視圖。 */
@@ -157,26 +163,6 @@ export class WorkerFilter {
     this.channels.set(channel.id, channel)
     this.nextId += 1
     return channel
-  }
-
-  visibleStart(dropped: number): number {
-    return this.primary.visibleStart(dropped)
-  }
-
-  positionAt(index: number): number | undefined {
-    return this.primary.positionAt(index)
-  }
-
-  get count(): number {
-    return this.primary.count
-  }
-
-  setCriteria(criteria: FilterCriteria): void {
-    this.primary.setCriteria(criteria)
-  }
-
-  onChange(listener: () => void): () => void {
-    return this.primary.onChange(listener)
   }
 
   /**

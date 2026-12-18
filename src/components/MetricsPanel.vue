@@ -161,8 +161,9 @@ const health = computed(() => {
   overflow: auto;
 }
 
+/* 收合時要容得下「效能指標」標題（4 個字）與「顯示」按鈕，否則標題與按鈕會換行。 */
 .panel.collapsed {
-  width: 96px;
+  width: 136px;
 }
 
 .panel-header {
@@ -179,9 +180,12 @@ const health = computed(() => {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .collapse {
+  flex-shrink: 0;
+  white-space: nowrap;
   height: 24px;
   padding: 0 8px;
   border: 1px solid var(--border-strong);
@@ -282,6 +286,17 @@ const health = computed(() => {
 
 .health {
   font-weight: 500;
+}
+
+/* 窄螢幕時面板改為全寬，接在日誌下方，不再佔掉橫向空間。 */
+@media (max-width: 719px) {
+  .panel,
+  .panel.collapsed {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    max-height: 40vh;
+  }
 }
 
 .dot {

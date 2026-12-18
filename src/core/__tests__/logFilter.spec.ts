@@ -5,7 +5,6 @@ import {
   errorCriteria,
   errorsOnly,
   readCriteria,
-  splitMatches,
   writeCriteria,
   type FilterCriteria,
 } from '../logFilter'
@@ -58,38 +57,6 @@ describe('createMatcher', () => {
   it('keeps nothing when every level is off', () => {
     const match = createMatcher({ levels: [], query: '' })
     expect(match(line('x', 'ERROR'))).toBe(false)
-  })
-})
-
-describe('splitMatches', () => {
-  it('returns the whole text when there is no keyword', () => {
-    expect(splitMatches('abc', '')).toEqual([{ text: 'abc', match: false }])
-  })
-
-  it('marks every match and keeps the original case', () => {
-    expect(splitMatches('Err: err, ERR', 'err')).toEqual([
-      { text: 'Err', match: true },
-      { text: ': ', match: false },
-      { text: 'err', match: true },
-      { text: ', ', match: false },
-      { text: 'ERR', match: true },
-    ])
-  })
-
-  it('does not overlap matches', () => {
-    expect(splitMatches('aaa', 'aa')).toEqual([
-      { text: 'aa', match: true },
-      { text: 'a', match: false },
-    ])
-  })
-
-  it('puts the pieces back into the original text', () => {
-    const text = '<img onerror=x> Timeout timeout'
-    expect(
-      splitMatches(text, 'timeout')
-        .map((segment) => segment.text)
-        .join(''),
-    ).toBe(text)
   })
 })
 

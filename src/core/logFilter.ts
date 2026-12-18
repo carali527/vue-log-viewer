@@ -51,27 +51,6 @@ export function errorCriteria(criteria: FilterCriteria): FilterCriteria {
   }
 }
 
-export interface TextSegment {
-  text: string
-  match: boolean
-}
-
-/** 把文字切成一般片段與符合關鍵字的片段，用來高亮，不需要 v-html。 */
-export function splitMatches(text: string, query: string): TextSegment[] {
-  if (query === '') return [{ text, match: false }]
-  const lower = text.toLowerCase()
-  const needle = query.toLowerCase()
-  const segments: TextSegment[] = []
-  let from = 0
-  for (let at = lower.indexOf(needle); at !== -1; at = lower.indexOf(needle, at + needle.length)) {
-    if (at > from) segments.push({ text: text.slice(from, at), match: false })
-    segments.push({ text: text.slice(at, at + needle.length), match: true })
-    from = at + needle.length
-  }
-  if (from < text.length) segments.push({ text: text.slice(from), match: false })
-  return segments
-}
-
 // 網址參數：`show` 是要顯示的等級，`q` 是關鍵字。和預設相同就不寫。
 const LEVELS_KEY = 'show'
 const QUERY_KEY = 'q'

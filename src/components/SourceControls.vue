@@ -109,6 +109,7 @@ function onSectionLinesChange(event: Event): void {
 <style scoped>
 .controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
@@ -116,6 +117,7 @@ function onSectionLinesChange(event: Event): void {
 .button {
   height: 28px;
   padding: 0 12px;
+  white-space: nowrap;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
   cursor: pointer;
@@ -150,6 +152,7 @@ function onSectionLinesChange(event: Event): void {
 
 .label {
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .rate input {

@@ -67,6 +67,7 @@ const source = useGeneratorSource({
   onReset: () => {
     writer.reset()
     log.clear()
+    sections.reset()
     metrics.resetRun()
   },
 })
@@ -374,5 +375,23 @@ onMounted(() => {
 .empty {
   margin: auto;
   color: var(--text-muted);
+}
+
+/* 窄螢幕（手機直向）：頂部列換行，效能面板改到日誌下方，日誌仍保有可見高度。 */
+@media (max-width: 719px) {
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .body {
+    flex-direction: column;
+  }
+
+  .content {
+    min-height: 60vh;
+  }
 }
 </style>
